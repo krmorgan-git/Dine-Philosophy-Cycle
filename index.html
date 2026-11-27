@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Diné Philosophy · Six-Week Research Engine</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230e1116' stroke='%232a323d' stroke-width='3'/%3E%3Ccircle cx='32' cy='12' r='6' fill='%23eee6d4'/%3E%3Ccircle cx='52' cy='32' r='6' fill='%2335c3b6'/%3E%3Ccircle cx='32' cy='52' r='6' fill='%23e7b844'/%3E%3Ccircle cx='12' cy='32' r='6' fill='%235a6472'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0e1116;
+    --panel:#151a21;
+    --panel-2:#1b222b;
+    --line:#2a323d;
+    --line-soft:#222a34;
+    --text:#e9e4da;
+    --muted:#98a2ae;
+    --dim:#6d7885;
+
+    --east:#eee6d4;
+    --south:#35c3b6;
+    --west:#e9b949;
+    --north:#8f9ab3;
+
+    --ok:#4fd1a5;
+    --warn:#e9b949;
+    --bad:#e07a6a;
+
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+
+  *{box-sizing:border-box}
+
+  html,body{margin:0;padding:0}
+
+  body{
+    background:
+      radial-gradient(1100px 600px at 18% -10%, #1b2430 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #201d17 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:1200px;margin:0 auto;padding:30px 22px 56px}
+
+  .eyebrow{
+    margin:0;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--dim);
+    font-weight:600;
+  }
+
+  header.masthead{margin-bottom:22px}
+
+  h1{
+    margin:6px 0 8px;
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-weight:600;
+    font-size:clamp(26px,3.4vw,38px);
+    letter-spacing:-.01em;
+    line-height:1.15;
+  }
+
+  .lede{
+    margin:0;
+    max-width:74ch;
+    color:var(--muted);
+  }
+
+  .card{
+    background:linear-gradient(180deg,var(--panel) 0%, #12171d 100%);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 12px 30px -22px #000;
+  }
+
+  /* ---------- controls ---------- */
+
+  .controls{
+    display:grid;
+    grid-template-columns:1.1fr 1.7fr .9fr auto;
+    gap:14px;
+    align-items:end;
+    margin-bottom:18px;
+  }
+
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+
+  label{
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--dim);
+    font-weight:600;
+  }
+
+  input[type=text],input[type=number],select{
+    width:100%;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:9px;
+    color:var(--text);
+    font:inherit;
+    font-size:14px;
+    padding:9px 11px;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+
+  input[type=text]:focus,input[type=number]:focus,select:focus{
+    border-color:#3f5164;
+    box-shadow:0 0 0 3px rgba(80,140,180,.14);
+  }
+
+  input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
+
+  .target-row{display:flex;align-items:center;gap:10px}
+  .target-row input[type=range]{flex:1;accent-color:var(--west);min-width:0}
+  .target-val{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--west);
+    min-width:44px;
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .buttons{display:flex;gap:8px;align-items:center}
+
+  button{
+    font:inherit;
+    font-size:14px;
+    font-weight:600;
+    border-radius:9px;
+    padding:10px 16px;
+    cursor:pointer;
+    border:1px solid var(--line);
+    background:var(--panel-2);
+    color:var(--text);
+    white-space:nowrap;
+    transition:transform .08s, background .15s, border-color .15s, opacity .15s;
+  }
+
+  button:hover:not(:disabled){border-color:#3f5164;background:#212a35}
+  button:active:not(:disabled){transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+
+  button.primary{
+    background:linear-gradient(180deg,#2f8f86,#25756e);
+    border-color:#3aa79c;
+    color:#062421;
+  }
+  button.primary:hover:not(:disabled){background:linear-gradient(180deg,#37a398,#2a837b);border-color:#4fc4b7}
+
+  button.ghost{background:transparent}
+
+  /* ---------- main grid ---------- */
+
+  .main{
+    display:grid;
+    grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+    gap:18px;
+    align-items:start;
+  }
+
+  .stage{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+  .card-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:12px;
+  }
+
+  .card-head h2{
+    margin:0;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+
+  .card-head .hint{font-size:12px;color:var(--dim)}
+
+  /* ---------- wheel ---------- */
+
+  .wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+
+  .wheel{width:100%;max-width:392px;height:auto;display:block;overflow:visible}
+
+  .ring{fill:none;stroke:var(--line-soft);stroke-width:1.5}
+  .ring-dash{fill:none;stroke:#2f3a47;stroke-width:1.5;stroke-dasharray:3 7;stroke-linecap:round}
+
+  #traveler{
+    opacity:0;
+    transition:transform .34s cubic-bezier(.4,0,.2,1), opacity .25s;
+  }
+  #traveler circle{fill:var(--text);opacity:.85}
+
+  .node{cursor:default}
+
+  .node .disc{
+    fill:#171d25;
+    stroke:#33404f;
+    stroke-width:1.5;
+    transition:fill .25s, stroke .25s, filter .25s;
+  }
+
+  .node .dir{
+    font-size:9.5px;
+    letter-spacing:.16em;
+    fill:var(--dim);
+    text-anchor:middle;
+    font-weight:700;
+    transition:fill .25s;
+  }
+
+  .node .dine{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:12.5px;
+    fill:var(--muted);
+    text-anchor:middle;
+    transition:fill .25s;
+  }
+
+  .node .phase{
+    font-size:9.5px;
+    fill:var(--dim);
+    text-anchor:middle;
+    letter-spacing:.02em;
+    transition:fill .25s;
+  }
+
+  .node[data-phase=east]  .disc{--c:var(--east)}
+  .node[data-phase=south] .disc{--c:var(--south)}
+  .node[data-phase=west]  .disc{--c:var(--west)}
+  .node[data-phase=north] .disc{--c:var(--north)}
+
+  .node.is-active .disc{
+    fill:#212b36;
+    stroke:var(--c);
+    stroke-width:2;
+    filter:drop-shadow(0 0 10px color-mix(in srgb, var(--c) 45%, transparent));
+  }
+  .node.is-active .dir{fill:var(--c)}
+  .node.is-active .dine{fill:var(--text)}
+  .node.is-active .phase{fill:var(--muted)}
+
+  .caption{
+    margin:0;
+    font-size:12.5px;
+    color:var(--muted);
+    text-align:center;
+    min-height:19px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .caption::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--dim);
+    flex:none;
+    transition:background .2s;
+  }
+
+  .caption[data-dir=east]::before{background:var(--east)}
+  .caption[data-dir=south]::before{background:var(--south)}
+  .caption[data-dir=west]::before{background:var(--west)}
+  .caption[data-dir=north]::before{background:var(--north)}
+
+  .week-now{
+    font-size:12px;
+    color:var(--dim);
+    text-align:center;
+    margin-top:-2px;
+  }
+  .week-now b{color:var(--muted);font-weight:600}
+
+  /* ---------- score ---------- */
+
+  .score-block{display:flex;flex-direction:column;gap:10px}
+
+  .score-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  .score-num{
+    display:flex;
+    align-items:baseline;
+    gap:7px;
+  }
+
+  .score-num .val{
+    font-family:var(--mono);
+    font-size:34px;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.02em;
+  }
+
+  .score-num .unit{font-size:12px;color:var(--dim)}
+
+  .badge{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    border-radius:99px;
+    padding:5px 11px;
+    border:1px solid var(--line);
+    color:var(--dim);
+    background:var(--panel-2);
+    white-space:nowrap;
+    transition:color .25s, border-color .25s, background .25s;
+  }
+
+  .badge--progress{color:var(--warn);border-color:#5a4a22;background:#241f12}
+  .badge--ready{color:var(--ok);border-color:#245c4c;background:#0f2721}
+
+  .meter-track{
+    position:relative;
+    height:13px;
+    border-radius:99px;
+    background:#171d25;
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+
+  .meter-fill{
+    position:absolute;
+    inset:0 auto 0 0;
+    width:0;
+    border-radius:99px;
+    background:linear-gradient(90deg,#2b7a73,#4fd1a5);
+    transition:width .12s linear;
+  }
+
+  .meter-target{
+    position:absolute;
+    top:-2px;bottom:-2px;
+    width:2px;
+    left:0;
+    background:var(--west);
+    opacity:.9;
+    box-shadow:0 0 8px rgba(233,185,73,.5);
+  }
+
+  .meter-meta{
+    display:flex;
+    justify-content:space-between;
+    font-size:11.5px;
+    color:var(--dim);
+    font-family:var(--mono);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- week chips ---------- */
+
+  .weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:4px}
+
+  .chip{
+    border:1px solid var(--line);
+    background:#141a21;
+    border-radius:8px;
+    padding:7px 4px 6px;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--dim);
+    transition:border-color .2s, color .2s, background .2s;
+    overflow:hidden;
+  }
+
+  .chip.is-active{border-color:#4a6c86;color:var(--text);background:#1b2733}
+  .chip.is-done{color:var(--muted);border-color:#313d4a}
+  .chip.is-reached{color:var(--ok);border-color:#245c4c;background:#0f2721}
+
+  /* ---------- transcript ---------- */
+
+  .console{display:flex;flex-direction:column;min-width:0}
+
+  #log{
+    margin:0;
+    padding:14px;
+    height:min(58vh,560px);
+    overflow:auto;
+    background:#0b0e12;
+    border:1px solid var(--line-soft);
+    border-radius:10px;
+    font-family:var(--mono);
+    font-size:12.3px;
+    line-height:1.55;
+    color:#b9c2cd;
+    white-space:pre-wrap;
+    word-break:break-word;
+    tab-size:2;
+  }
+
+  #log::-webkit-scrollbar{width:10px}
+  #log::-webkit-scrollbar-thumb{background:#2a323d;border-radius:99px;border:3px solid #0b0e12}
+
+  .console-foot{
+    margin-top:10px;
+    font-size:11.5px;
+    color:var(--dim);
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+  }
+
+  /* ---------- report ---------- */
+
+  .report{margin-top:18px;scroll-margin-top:20px}
+
+  .report-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+
+  .report h2{
+    margin:5px 0 0;
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+
+  .report-grid{
+    margin:0;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px 22px;
+    padding:14px 0 16px;
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+  }
+
+  .report-grid dt{
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--dim);
+    font-weight:600;
+    margin-bottom:3px;
+  }
+
+  .report-grid dd{margin:0;font-size:14px}
+
+  .report h3{
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--dim);
+    margin:18px 0 10px;
+  }
+
+  .insights{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+  .insights li{color:var(--muted);font-size:13.5px}
+  .insights li::marker{color:var(--dim);font-family:var(--mono);font-size:12px}
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+
+  @media (max-width:940px){
+    .controls{grid-template-columns:1fr 1fr}
+    .main{grid-template-columns:1fr}
+    #log{height:44vh}
+  }
+
+  @media (max-width:600px){
+    .wrap{padding:20px 14px 40px}
+    .controls{grid-template-columns:1fr}
+    .card{padding:14px}
+    .weeks{grid-template-columns:repeat(3,1fr)}
+    .score-num .val{font-size:28px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+
+  /* ============================================================
+     One-page layout: the whole dashboard fits the viewport.
+     Everything above still applies; these rules win on order.
+     ============================================================ */
+
+  html{height:100%}
+
+  body{height:100%;overflow:hidden}
+
+  .wrap{
+    max-width:none;
+    height:100dvh;
+    margin:0;
+    padding:14px 18px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .masthead{
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    margin:0;
+  }
+
+  .masthead .brand{min-width:0}
+  .masthead h1{margin:2px 0 0;font-size:clamp(19px,2.1vw,25px);line-height:1.1}
+  .lede{display:none}
+  .masthead .ghost{padding:8px 12px;font-size:12.5px;flex:none}
+
+  .controls{
+    flex:none;
+    margin:0;
+    padding:10px 12px;
+    grid-template-columns:minmax(120px,.72fr) minmax(190px,1.5fr) 132px 104px auto;
+    gap:10px;
+    align-items:end;
+  }
+
+  .controls .actions{
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:8px;
+  }
+
+  .controls .actions button{padding:9px 13px;font-size:13.5px}
+
+  .main{
+    flex:1 1 auto;
+    min-height:0;
+    display:grid;
+    grid-template-columns:minmax(300px,.82fr) minmax(0,1.18fr);
+    gap:14px;
+    align-items:stretch;
+  }
+
+  .side{
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .wheel-card{
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    padding:14px 16px 12px;
+  }
+
+  .wheel-card .card-head{margin-bottom:4px}
+
+  .wheel-wrap{
+    flex:1 1 auto;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+  }
+
+  .wheel{
+    flex:1 1 auto;
+    width:100%;
+    height:100%;
+    min-height:0;
+    max-width:100%;
+    max-height:100%;
+  }
+
+  .score-card{flex:none;padding:14px 16px}
+  .score-block{gap:8px}
+  .score-num .val{font-size:30px}
+  .meter-meta{margin-top:-2px}
+
+  .console{
+    flex:1 1 auto;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    padding:14px 16px 12px;
+  }
+
+  .console .card-head{margin-bottom:10px}
+
+  #log{
+    flex:1 1 auto;
+    min-height:0;
+    height:auto;
+  }
+
+  /* ---------- pause strip ---------- */
+
+  .pause-strip{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px solid var(--line);
+  }
+
+  .pause-strip[hidden]{display:none}
+
+  .pause-copy{min-width:0}
+
+  .pause-eyebrow{
+    margin:0;
+    font-size:11px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:600;
+  }
+
+  .pause-eyebrow span:first-child{color:var(--text)}
+
+  #pGain{
+    color:var(--ok);
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:0;
+    text-transform:none;
+  }
+
+  .pause-line{
+    margin:4px 0 0;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .pause-line b{color:var(--text);font-weight:600}
+
+  .pause-note{
+    margin:4px 0 0;
+    font-size:11.5px;
+    color:var(--dim);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .pause-strip .primary{
+    flex:none;
+    animation:pause-pulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes pause-pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(79,209,165,0)}
+    50%{box-shadow:0 0 0 7px rgba(79,209,165,.10)}
+  }
+
+  /* ---------- overlays ---------- */
+
+  .overlay{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    display:grid;
+    place-items:center;
+    padding:22px;
+    background:rgba(6,8,11,.74);
+    backdrop-filter:blur(3px);
+  }
+
+  .overlay[hidden]{display:none}
+
+  .sheet{
+    position:relative;
+    width:min(760px,100%);
+    max-height:86vh;
+    overflow:auto;
+    background:linear-gradient(180deg,#171d25 0%,#12171d 100%);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 30px 80px -30px #000;
+  }
+
+  .sheet h2{
+    margin:6px 0 12px;
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:24px;
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+
+  .sheet p{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+  .sheet ul{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+  .sheet code{
+    font-family:var(--mono);
+    font-size:12px;
+    background:#1b222b;
+    border:1px solid var(--line-soft);
+    border-radius:5px;
+    padding:1px 5px;
+    color:#cfd6df;
+  }
+
+  .sheet-close{
+    position:absolute;
+    z-index:2;
+    top:12px;
+    right:12px;
+    width:32px;
+    height:32px;
+    padding:0;
+    display:grid;
+    place-items:center;
+    border-radius:8px;
+    background:#1a212a;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1;
+  }
+
+  /* keep sheet content clear of the close button */
+  .sheet .report-top{padding-right:52px}
+  #notesOverlay .sheet h2{padding-right:42px}
+
+  .sheet-close:hover{color:var(--text);border-color:#3f5164}
+
+  .sheet-actions{display:flex;gap:8px;margin-top:18px}
+
+  .report{margin:0;background:none;border:0;box-shadow:none}
+
+  @media (max-height:720px) and (min-width:981px){
+    body{overflow:auto}
+    .wrap{height:auto;min-height:100dvh;gap:10px;padding:10px 16px 12px}
+    .masthead .eyebrow{display:none}
+    .masthead h1{font-size:19px}
+    .controls{padding:8px 10px}
+    .main{min-height:520px}
+    #log{min-height:200px}
+  }
+
+  @media (max-width:1080px){
+    .controls{grid-template-columns:1fr 1fr 1fr}
+    .controls .actions{grid-column:1/-1;flex-wrap:wrap}
+  }
+
+  @media (max-width:980px){
+    body{overflow:auto}
+    .wrap{height:auto;min-height:100dvh}
+    .main{grid-template-columns:1fr}
+    .wheel-card{min-height:340px}
+    #log{flex:none;height:46vh;min-height:240px}
+  }
+
+  @media (max-width:700px){
+    .wrap{padding:14px 12px 20px}
+    .controls{grid-template-columns:1fr}
+    .weeks{grid-template-columns:repeat(3,1fr)}
+    .pause-strip{flex-direction:column;align-items:stretch}
+    .pause-strip .primary{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand">
+      <p class="eyebrow">Diné Philosophy · Interactive Simulation</p>
+      <h1>Six-Week Student Research Engine</h1>
+    </div>
+    <button id="notesBtn" class="ghost" type="button">How it works</button>
+  </header>
+
+  <section class="card controls" aria-label="Simulation inputs">
+    <div class="field">
+      <label for="name">Student name</label>
+      <input id="name" type="text" value="Aria Begay" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="field">
+      <label for="topic">Paper topic</label>
+      <input id="topic" type="text" value="Microgrid Resiliency in Rural Southwestern Communities" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="field">
+      <label for="target">Target readiness</label>
+      <div class="target-row">
+        <input id="target" type="range" min="40" max="140" step="5" value="90">
+        <span class="target-val" id="targetOut">90</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="speed">Pace</label>
+      <div class="buttons">
+        <select id="speed" aria-label="Animation pace">
+          <option value="0">Instant</option>
+          <option value="110">Fast</option>
+          <option value="300" selected>Normal</option>
+          <option value="700">Slow</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field actions">
+      <button id="runBtn" class="primary" type="button">Start journey</button>
+      <button id="fastBtn" class="ghost" type="button">Run to end</button>
+      <button id="resetBtn" class="ghost" type="button">Reset</button>
+    </div>
+  </section>
+
+  <div class="main">
+
+    <section class="card wheel-card" aria-labelledby="wheelTitle">
+        <div class="card-head">
+          <h2 id="wheelTitle">The four-direction cycle</h2>
+          <span class="hint">one turn per week</span>
+        </div>
+
+        <div class="wheel-wrap">
+          <svg id="wheel" class="wheel" viewBox="0 0 420 420" role="img"
+               aria-label="Four-direction cycle: East thinking, South planning, West implementing, North reflecting">
+            <circle class="ring" cx="210" cy="210" r="150"></circle>
+            <circle class="ring-dash" cx="210" cy="210" r="150"></circle>
+
+            <g id="traveler"><circle r="5.5"></circle></g>
+
+            <g class="node" data-phase="north" transform="translate(210,60)">
+              <circle class="disc" r="47"></circle>
+              <text class="dir"  y="-14">NORTH</text>
+              <text class="dine" y="3">Siihasin</text>
+              <text class="phase" y="20">Reflection</text>
+            </g>
+
+            <g class="node" data-phase="east" transform="translate(360,210)">
+              <circle class="disc" r="47"></circle>
+              <text class="dir"  y="-14">EAST</text>
+              <text class="dine" y="3">Nitsáhákees</text>
+              <text class="phase" y="20">Thinking</text>
+            </g>
+
+            <g class="node" data-phase="south" transform="translate(210,360)">
+              <circle class="disc" r="47"></circle>
+              <text class="dir"  y="-14">SOUTH</text>
+              <text class="dine" y="3">Nahat'á</text>
+              <text class="phase" y="20">Planning</text>
+            </g>
+
+            <g class="node" data-phase="west" transform="translate(60,210)">
+              <circle class="disc" r="47"></circle>
+              <text class="dir"  y="-14">WEST</text>
+              <text class="dine" y="3">Iiná</text>
+              <text class="phase" y="20">Doing</text>
+            </g>
+          </svg>
+
+          <p class="caption" id="phaseCaption" data-dir="">Ready — press Start journey.</p>
+          <p class="week-now" id="weekNow">Not started</p>
+        </div>
+    </section>
+
+    <div class="side">
+
+      <section class="card score-card" aria-labelledby="scoreTitle">
+        <div class="card-head">
+          <h2 id="scoreTitle">Knowledge readiness</h2>
+          <span class="hint" id="targetLabel">target 90.0</span>
+        </div>
+
+        <div class="score-block">
+          <div class="score-top">
+            <div class="score-num">
+              <span class="val" id="score">0.0</span>
+              <span class="unit">pts accumulated</span>
+            </div>
+            <span class="badge" id="badge" role="status" aria-live="polite">Not started</span>
+          </div>
+
+          <div class="meter-track" role="progressbar" aria-labelledby="scoreTitle"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+            <div class="meter-fill" id="fill"></div>
+            <div class="meter-target" id="targetMark"></div>
+          </div>
+
+          <div class="meter-meta">
+            <span>0</span>
+            <span id="meterMax">100</span>
+          </div>
+
+          <div class="weeks" id="weeks" aria-label="Weeks"></div>
+        </div>
+
+        <div class="pause-strip" id="pauseStrip" hidden>
+          <div class="pause-copy">
+            <p class="pause-eyebrow"><span id="pWeek">Week 1 complete</span> · <span id="pGain">+0.0 pts</span> gained</p>
+            <p class="pause-line">Total <b id="pTotal">0.0</b> <span id="pTarget">/ 90.0</span> · <b id="pLevel">Foundational</b> · <span id="pPct">0% of target</span></p>
+            <p class="pause-note" id="pNote"></p>
+          </div>
+          <button id="resumeBtn" class="primary" type="button">Resume ▸</button>
+        </div>
+      </section>
+
+      <section class="card console" aria-labelledby="logTitle">
+        <div class="card-head">
+          <h2 id="logTitle">Console transcript</h2>
+          <span class="hint">verbatim model output</span>
+        </div>
+        <pre id="log"></pre>
+        <div class="console-foot">
+          <span>One pause per week · six weeks max · early exit at threshold</span>
+          <span id="lineCount">0 lines</span>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="overlay" id="reportOverlay" hidden>
+  <div class="sheet report" id="report" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <button class="sheet-close" id="reportClose" type="button" aria-label="Close report">✕</button>
+
+    <div class="report-top">
+      <div>
+        <p class="eyebrow">Final assessment</p>
+        <h2 id="reportTitle">Six-Week Research Knowledge Summary</h2>
+      </div>
+      <span class="badge" id="reportBadge"></span>
+    </div>
+
+    <dl class="report-grid">
+      <div><dt>Student</dt><dd id="rName"></dd></div>
+      <div><dt>Research topic</dt><dd id="rTopic"></dd></div>
+      <div><dt>Weeks completed</dt><dd id="rWeeks"></dd></div>
+      <div><dt>Final knowledge score</dt><dd id="rScore"></dd></div>
+    </dl>
+
+    <h3>Weekly reflection insights</h3>
+    <ol class="insights" id="rInsights"></ol>
+    <p class="console-foot" style="margin:14px 0 0">
+      Insights are stored verbatim from the model — each already begins with its week label.
+    </p>
+
+    <div class="sheet-actions">
+      <button id="reportNew" class="primary" type="button">Start a new journey</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="notesOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+    <button class="sheet-close" id="notesClose" type="button" aria-label="Close">✕</button>
+
+    <p class="eyebrow">About this demo</p>
+    <h2 id="notesTitle">How it works</h2>
+
+    <p>
+      One academic research cycle, repeated weekly: think in the East, plan in the South,
+      work in the West, reflect in the North. Knowledge accumulates until the student reaches
+      the readiness threshold and may begin writing the paper — <em>Hózhó</em>.
+    </p>
+    <p>
+      This page is a browser port of <code>app.py</code>. The scoring math, the
+      six weekly themes, the fixed focus areas, the task strings, the gap wording and both
+      reflection outcomes are carried over unchanged; only the presentation is new.
+    </p>
+
+    <ul>
+      <li>Estimated task value: <code>U(4.5, 7.5)</code> per task, three tasks per week.</li>
+      <li>Comprehension factor: <code>0.80 + 0.03 × week</code> — 0.83 in week 1, 0.98 in week 6.</li>
+      <li>Actual gain: <code>estimate × comprehension × U(0.75, 1.25)</code>.</li>
+      <li>Reflection adds the weekly gain to the running total and compares it to the threshold.</li>
+      <li>The journey pauses after every week with that week's gain and your standing; Resume advances exactly one week.</li>
+      <li>Early exit if the threshold is met; otherwise the loop ends after week 6.</li>
+      <li>The RNG is unseeded, so identical inputs can produce different outcomes.</li>
+    </ul>
+
+    <p style="margin-top:14px">
+      Net thesis: readiness is earned through iteration, not granted by the calendar. The narrative
+      content is intentionally fixed — the simulation varies its magnitude, not its story.
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Faithful port of app.py
+     ============================================================ */
+
+  var WEEKLY_THEMES = {
+    1: "Literature Review & Problem Framing",
+    2: "Theoretical Framework & Hypothesis Generation",
+    3: "Data Collection & Empirical Investigation",
+    4: "Data Analysis & Results Interpretation",
+    5: "Addressing Knowledge Gaps & Peer Critique",
+    6: "Synthesis, Argument Construction & Outline Finalization"
+  };
+
+  var TARGET_WEEKS = 6;
+
+  function uniform(a, b) { return a + Math.random() * (b - a); }
+  function f1(n) { return n.toFixed(1); }
+  function pyNum(n) { return Number.isInteger(n) ? n.toFixed(1) : String(n); }
+  function repeat(s, n) { return new Array(n + 1).join(s); }
+
+  function StudentResearchJourney(studentName, paperTopic, targetReadiness) {
+    this.studentName = studentName;
+    this.paperTopic = paperTopic;
+    this.targetReadiness = (targetReadiness === undefined) ? 85.0 : targetReadiness;
+
+    this.currentWeek = 0;
+    this.accumulatedKnowledge = 0.0;
+    this.knowledgeGaps = [];
+    this.weeklyInsights = [];
+    this.readyToWrite = false;
+  }
+
+  /* Phase 1 — Nitsáhákees (East / thinking) */
+  StudentResearchJourney.prototype.thinking = function (theme) {
+    var lines = ["\n--- [EAST: NITS\u00C1H\u00C1KEES - THINKING & QUESTIONING] ---"];
+    var question, focusTopics;
+
+    if (this.currentWeek === 1) {
+      question = "What are the foundational theories behind " + this.paperTopic + "?";
+      focusTopics = ["Historical Context", "Core Definitions", "Key Authors"];
+    } else {
+      var lastGap = this.knowledgeGaps.length
+        ? this.knowledgeGaps[this.knowledgeGaps.length - 1]
+        : "general depth";
+      question = "How do I resolve '" + lastGap + "' within the context of " + theme + "?";
+      focusTopics = ["Deep dive: " + theme, "Method Alignment", "Evidence Verification"];
+    }
+
+    lines.push("  \u2022 Central Inquiry: " + question);
+    lines.push("  \u2022 Focus Areas: " + focusTopics.join(", "));
+    return { question: question, focusTopics: focusTopics, lines: lines };
+  };
+
+  /* Phase 2 — Nahat'á (South / planning) */
+  StudentResearchJourney.prototype.planning = function (focusTopics) {
+    var lines = ["\n--- [SOUTH: NAHAT'\u00C1 - PLANNING & STRATEGY] ---"];
+    var plan = [];
+
+    for (var i = 0; i < focusTopics.length; i++) {
+      var task = {
+        taskId: i + 1,
+        activity: "Analyze 3 key papers on '" + focusTopics[i] + "'",
+        estimatedKnowledgeVal: uniform(4.5, 7.5)
+      };
+      plan.push(task);
+      lines.push("  \u2022 Task " + task.taskId + ": " + task.activity +
+        " (Target Value: +" + f1(task.estimatedKnowledgeVal) + " pts)");
+    }
+
+    return { plan: plan, lines: lines };
+  };
+
+  /* Phase 3 — Iiná (West / implementation) */
+  StudentResearchJourney.prototype.implementing = function (plan) {
+    var lines = ["\n--- [WEST: IIN\u00C1 - DOING & STUDYING] ---"];
+    var total = 0.0;
+
+    for (var i = 0; i < plan.length; i++) {
+      var task = plan[i];
+      var comprehensionFactor = 0.80 + (this.currentWeek * 0.03);
+      var actualGain = task.estimatedKnowledgeVal * comprehensionFactor * uniform(0.75, 1.25);
+      total += actualGain;
+      lines.push("  \u2022 Executed Task " + task.taskId +
+        ": Completed reading & annotations. (Knowledge Gained: +" + f1(actualGain) + ")");
+    }
+
+    return { gain: total, lines: lines };
+  };
+
+  /* Phase 4 — Siihasin (North / reflection) */
+  StudentResearchJourney.prototype.reflection = function (weeklyGain) {
+    var lines = ["\n--- [NORTH: SIIHASIN - REFLECTION & EVALUATION] ---"];
+
+    this.accumulatedKnowledge += weeklyGain;
+    lines.push("  \u2022 Week " + this.currentWeek + " Knowledge Contribution : +" + f1(weeklyGain) + " pts");
+    lines.push("  \u2022 Total Accumulated Knowledge Base   : " +
+      f1(this.accumulatedKnowledge) + " / " + f1(this.targetReadiness) + " pts");
+
+    if (this.accumulatedKnowledge >= this.targetReadiness) {
+      lines.push("  \u2022 Harmony Status: H\u00D3ZH\u00D3 (Full Academic Readiness Achieved)");
+      lines.push("  \u2022 Reflection Outcome: Student possesses sufficient depth to author a high-quality paper.");
+      this.weeklyInsights.push("Week " + this.currentWeek + ": Mastery achieved. Thesis statement fully supported.");
+      this.readyToWrite = true;
+    } else {
+      var gap = "Need deeper evidence for Week " + (this.currentWeek + 1) + " topics";
+      this.knowledgeGaps.push(gap);
+      lines.push("  \u2022 Harmony Status: H\u00D3CHX\u00D3 / IN PROGRESS (Knowledge base developing)");
+      lines.push("  \u2022 Identified Knowledge Gap to Carry Forward: '" + gap + "'");
+      this.weeklyInsights.push("Week " + this.currentWeek +
+        ": Gained a strong foundation, but more review is needed.");
+      this.readyToWrite = false;
+    }
+
+    return { lines: lines, ready: this.readyToWrite };
+  };
+
+  StudentResearchJourney.prototype.reportLines = function () {
+    var lines = [];
+    lines.push("\n" + repeat("=", 65));
+    lines.push("             6-WEEK RESEARCH KNOWLEDGE SUMMARY REPORT             ");
+    lines.push(repeat("=", 65));
+    lines.push("  Student Name           : " + this.studentName);
+    lines.push("  Research Topic         : " + this.paperTopic);
+    lines.push("  Duration               : " + this.currentWeek + " Weeks Completed");
+    lines.push("  Final Knowledge Score  : " + f1(this.accumulatedKnowledge) +
+      "% / " + pyNum(this.targetReadiness) + "% Target");
+    lines.push("  Paper Writing Status   : " +
+      (this.readyToWrite ? "READY TO WRITE RESEARCH PAPER" : "REQUIRES ADDITIONAL STUDY"));
+    lines.push("\n  Weekly Reflection Insights:");
+    for (var i = 0; i < this.weeklyInsights.length; i++) {
+      lines.push("    Week " + (i + 1) + ": " + this.weeklyInsights[i]);
+    }
+    lines.push(repeat("=", 65));
+    return lines;
+  };
+
+  /* ============================================================
+     UI wiring
+     ============================================================ */
+
+  var el = function (id) { return document.getElementById(id); };
+
+  var nameEl = el('name');
+  var topicEl = el('topic');
+  var targetEl = el('target');
+  var targetOut = el('targetOut');
+  var speedEl = el('speed');
+
+  var runBtn = el('runBtn');
+  var fastBtn = el('fastBtn');
+  var resetBtn = el('resetBtn');
+  var resumeBtn = el('resumeBtn');
+
+  var pauseStrip = el('pauseStrip');
+  var pWeek = el('pWeek');
+  var pGain = el('pGain');
+  var pTotal = el('pTotal');
+  var pTarget = el('pTarget');
+  var pLevel = el('pLevel');
+  var pPct = el('pPct');
+  var pNote = el('pNote');
+
+  var logEl = el('log');
+  var lineCountEl = el('lineCount');
+  var weeksEl = el('weeks');
+
+  var scoreEl = el('score');
+  var fillEl = el('fill');
+  var targetMarkEl = el('targetMark');
+  var targetLabelEl = el('targetLabel');
+  var meterEl = el('meter');
+  var meterMaxEl = el('meterMax');
+  var badgeEl = el('badge');
+  var phaseCaption = el('phaseCaption');
+  var weekNowEl = el('weekNow');
+  var traveler = el('traveler');
+
+  var reportOverlay = el('reportOverlay');
+  var reportClose = el('reportClose');
+  var reportNew = el('reportNew');
+  var notesOverlay = el('notesOverlay');
+  var notesBtn = el('notesBtn');
+  var notesClose = el('notesClose');
+
+  var reportBadge = el('reportBadge');
+  var rName = el('rName');
+  var rTopic = el('rTopic');
+  var rWeeks = el('rWeeks');
+  var rScore = el('rScore');
+  var rInsights = el('rInsights');
+
+  var DIR = {
+    east:  { x: 360, y: 210 },
+    south: { x: 210, y: 360 },
+    west:  { x: 60,  y: 210 },
+    north: { x: 210, y: 60  }
+  };
+
+  var CAPTIONS = {
+    east:  "East \u00B7 Nits\u00E1h\u00E1kees \u2014 formulating the week's question",
+    south: "South \u00B7 Nahat'\u00E1 \u2014 planning readings and tasks",
+    west:  "West \u00B7 Iin\u00E1 \u2014 doing the reading and note synthesis",
+    north: "North \u00B7 Siihasin \u2014 reflecting and checking readiness"
+  };
+
+  var J = null;
+  var running = false;
+  var finished = false;
+  var started = false;
+  var paused = false;
+  var lastWeekGain = 0;
+  var lastTheme = "";
+  var scoreAnim = null;
+  var lineCount = 0;
+
+  /* ---------- logging ---------- */
+
+  function log(text) {
+    logEl.appendChild(document.createTextNode(text + "\n"));
+    lineCount += (text.split("\n").length - 1) + 1;
+    lineCountEl.textContent = lineCount + " lines";
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function logAll(lines) {
+    for (var i = 0; i < lines.length; i++) log(lines[i]);
+  }
+
+  /* ---------- score ---------- */
+
+  function meterScale() {
+    var target = J ? J.targetReadiness : (Number(targetEl.value) || 90);
+    return Math.max(100, target * 1.15);
+  }
+
+  function paintScore(value) {
+    var max = meterScale();
+    var pct = Math.min(100, (value / max) * 100);
+    scoreEl.textContent = f1(value);
+    fillEl.style.width = pct + "%";
+    meterEl.setAttribute("aria-valuenow", String(Math.round(pct)));
+  }
+
+  function placeTarget() {
+    var target = J ? J.targetReadiness : (Number(targetEl.value) || 90);
+    var max = meterScale();
+    targetMarkEl.style.left = Math.min(100, (target / max) * 100) + "%";
+    targetLabelEl.textContent = "target " + f1(target);
+    meterMaxEl.textContent = String(Math.round(max));
+  }
+
+  function animateScore(to) {
+    if (scoreAnim) cancelAnimationFrame(scoreAnim);
+
+    var base = Number(speedEl.value);
+    if (base === 0) { paintScore(to); return; }
+
+    var from = Number(scoreEl.textContent) || 0;
+    var start = performance.now();
+    var dur = 430;
+
+    function step(t) {
+      var p = Math.min(1, (t - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      paintScore(from + (to - from) * eased);
+      if (p < 1) scoreAnim = requestAnimationFrame(step);
+    }
+    scoreAnim = requestAnimationFrame(step);
+  }
+
+  /* ---------- phase + badge ---------- */
+
+  function setPhase(dir) {
+    var nodes = document.querySelectorAll('.node');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle('is-active', nodes[i].getAttribute('data-phase') === dir);
+    }
+
+    phaseCaption.setAttribute('data-dir', dir || "");
+
+    if (!dir) {
+      traveler.style.opacity = "0";
+      return;
+    }
+
+    var d = DIR[dir];
+    traveler.style.opacity = "1";
+    traveler.style.transform = "translate(" + d.x + "px, " + d.y + "px)";
+    phaseCaption.textContent = CAPTIONS[dir];
+  }
+
+  function setBadge(state) {
+    badgeEl.classList.remove('badge--progress', 'badge--ready');
+
+    if (state === 'ready') {
+      badgeEl.classList.add('badge--ready');
+      badgeEl.textContent = "H\u00D3ZH\u00D3 \u00B7 ready to write";
+    } else if (state === 'progress') {
+      badgeEl.classList.add('badge--progress');
+      badgeEl.textContent = "H\u00D3CHX\u00D3 \u00B7 in progress";
+    } else {
+      badgeEl.textContent = "Not started";
+    }
+  }
+
+  /* ---------- weeks ---------- */
+
+  function buildWeeks() {
+    weeksEl.textContent = "";
+    for (var w = 1; w <= TARGET_WEEKS; w++) {
+      var chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.id = 'chip-' + w;
+      chip.textContent = 'W' + w;
+      chip.title = "Week " + w + ": " + WEEKLY_THEMES[w];
+      weeksEl.appendChild(chip);
+    }
+  }
+
+  function markWeek(week, state) {
+    var chip = el('chip-' + week);
+    if (!chip) return;
+    chip.classList.remove('is-active', 'is-done', 'is-reached');
+    if (state === 'active') chip.classList.add('is-active');
+    if (state === 'done') chip.classList.add('is-done');
+    if (state === 'reached') chip.classList.add('is-reached');
+  }
+
+  /* ---------- timing ---------- */
+
+  function delay(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function beat(mult) {
+    var base = Number(speedEl.value);
+    return delay(Math.max(0, base * (mult === undefined ? 1 : mult)));
+  }
+
+  /* ---------- inputs ---------- */
+
+  function collectInputs() {
+    var name = nameEl.value.trim() || "Unnamed Student";
+    var topic = topicEl.value.trim() || "Untitled Topic";
+    var target = Number(targetEl.value);
+    if (!isFinite(target)) target = 85;
+    target = Math.min(200, Math.max(1, target));
+    return { name: name, topic: topic, target: target };
+  }
+
+  function syncControls() {
+    var midJourney = running || paused;
+    nameEl.disabled = midJourney;
+    topicEl.disabled = midJourney;
+    targetEl.disabled = midJourney;
+
+    runBtn.disabled = running;
+    fastBtn.disabled = running;
+    resumeBtn.disabled = running;
+    resetBtn.disabled = running;
+  }
+
+  /* ---------- lifecycle ---------- */
+
+  function reset() {
+    if (running) return;
+
+    J = null;
+    started = false;
+    finished = false;
+    paused = false;
+    lineCount = 0;
+    lastWeekGain = 0;
+    lastTheme = "";
+
+    logEl.textContent = "";
+    lineCountEl.textContent = "0 lines";
+    reportOverlay.hidden = true;
+    notesOverlay.hidden = true;
+    pauseStrip.hidden = true;
+
+    scoreEl.textContent = "0.0";
+    fillEl.style.width = "0%";
+    meterEl.setAttribute("aria-valuenow", "0");
+
+    setPhase(null);
+    phaseCaption.textContent = "Ready \u2014 press Start journey.";
+    weekNowEl.textContent = "Not started";
+    setBadge('idle');
+
+    buildWeeks();
+    placeTarget();
+
+    runBtn.textContent = "Start journey";
+    runBtn.hidden = false;
+    fastBtn.hidden = false;
+
+    syncControls();
+  }
+
+  function startHeader() {
+    log(repeat("=", 65));
+    log(" STUDENT RESEARCH JOURNEY: " + J.studentName.toUpperCase());
+    log(" Topic: '" + J.paperTopic + "'");
+    log(" Goal: Reach " + pyNum(J.targetReadiness) + "% Knowledge Readiness to Write Paper");
+    log(repeat("=", 65));
+  }
+
+  function ensureJourney() {
+    if (J) return;
+    var input = collectInputs();
+    J = new StudentResearchJourney(input.name, input.topic, input.target);
+    buildWeeks();
+    placeTarget();
+    paintScore(0);
+  }
+
+  /* ---------- one full week ---------- */
+
+  async function runWeek() {
+    var w = J.currentWeek + 1;
+    J.currentWeek = w;
+
+    var theme = WEEKLY_THEMES[w] || "Independent Research";
+
+    log("\n=================== WEEK " + w + ": " + theme.toUpperCase() + " ===================");
+    markWeek(w, 'active');
+    weekNowEl.textContent = "Week " + w + " of " + TARGET_WEEKS + " \u00B7 " + theme;
+    setBadge('progress');
+
+    setPhase('east');
+    var think = J.thinking(theme);
+    logAll(think.lines);
+    await beat();
+
+    setPhase('south');
+    var plan = J.planning(think.focusTopics);
+    logAll(plan.lines);
+    await beat();
+
+    setPhase('west');
+    var impl = J.implementing(plan.plan);
+    logAll(impl.lines);
+    await beat();
+
+    setPhase('north');
+    var refl = J.reflection(impl.gain);
+    logAll(refl.lines);
+
+    lastWeekGain = impl.gain;
+    lastTheme = theme;
+
+    animateScore(J.accumulatedKnowledge);
+    setBadge(refl.ready ? 'ready' : 'progress');
+
+    await beat(1.4);
+
+    if (refl.ready) {
+      log("\n Threshold reached at Week " + w + "! Knowledge base is sufficient.");
+      markWeek(w, 'reached');
+    } else {
+      markWeek(w, 'done');
+    }
+
+    setPhase(null);
+    return refl.ready;
+  }
+
+  /* ---------- finishing ---------- */
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+
+    logAll(J.reportLines());
+
+    var ready = J.readyToWrite;
+
+    reportBadge.className = 'badge ' + (ready ? 'badge--ready' : 'badge--progress');
+    reportBadge.textContent = ready ? "H\u00D3ZH\u00D3 \u00B7 ready" : "H\u00D3CHX\u00D3 \u00B7 incomplete";
+
+    rName.textContent = J.studentName;
+    rTopic.textContent = J.paperTopic;
+    rWeeks.textContent = J.currentWeek + (J.currentWeek === 1 ? " week" : " weeks") +
+      " of " + TARGET_WEEKS;
+    rScore.textContent = f1(J.accumulatedKnowledge) + " / " + pyNum(J.targetReadiness) + " target";
+
+    rInsights.textContent = "";
+    for (var i = 0; i < J.weeklyInsights.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = J.weeklyInsights[i];
+      rInsights.appendChild(li);
+    }
+
+    hidePause();
+    pauseStrip.hidden = true;
+    runBtn.hidden = false;
+    runBtn.textContent = "Run again";
+    fastBtn.hidden = true;
+    syncControls();
+
+    reportOverlay.hidden = false;
+    try { reportClose.focus(); } catch (e) { /* older browsers */ }
+  }
+
+  /* ---------- pause between weeks ---------- */
+
+  function levelFor(pct) {
+    if (pct >= 100) return "H\u00F3zh\u00F3 \u2014 ready";
+    if (pct >= 75) return "Approaching threshold";
+    if (pct >= 50) return "Consolidating";
+    if (pct >= 25) return "Developing";
+    return "Foundational";
+  }
+
+  function showPause() {
+    paused = true;
+
+    var pct = (J.accumulatedKnowledge / J.targetReadiness) * 100;
+
+    pWeek.textContent = "Week " + J.currentWeek + " complete";
+    pGain.textContent = "+" + f1(lastWeekGain) + " pts";
+    pTotal.textContent = f1(J.accumulatedKnowledge);
+    pTarget.textContent = "/ " + f1(J.targetReadiness);
+    pLevel.textContent = levelFor(pct);
+    pPct.textContent = Math.round(pct) + "% of target";
+
+    if (J.readyToWrite) {
+      pNote.textContent = "Threshold reached \u2014 the knowledge base is sufficient to begin writing.";
+    } else if (J.knowledgeGaps.length) {
+      pNote.textContent = "Carrying forward: \u201C" +
+        J.knowledgeGaps[J.knowledgeGaps.length - 1] + "\u201D";
+    } else {
+      pNote.textContent = "";
+    }
+
+    pauseStrip.hidden = false;
+    runBtn.hidden = true;
+
+    phaseCaption.textContent = "Paused after week " + J.currentWeek +
+      " \u2014 review the summary, then press Resume.";
+    phaseCaption.setAttribute('data-dir', '');
+
+    syncControls();
+
+    try {
+      resumeBtn.focus({ preventScroll: true });
+    } catch (e) {
+      resumeBtn.focus();
+    }
+  }
+
+  function hidePause() {
+    paused = false;
+    pauseStrip.hidden = true;
+    runBtn.hidden = false;
+    runBtn.textContent = (J && J.currentWeek > 0) ? "Resume" : "Start journey";
+  }
+
+  /* ---------- runner ---------- */
+
+  async function runLoop(keepGoing) {
+    if (running) return;
+
+    if (finished) reset();
+    ensureJourney();
+    hidePause();
+
+    running = true;
+    syncControls();
+
+    if (!started) { startHeader(); started = true; }
+
+    do {
+      await runWeek();
+    } while (keepGoing && !J.readyToWrite && J.currentWeek < TARGET_WEEKS);
+
+    running = false;
+
+    if (J.readyToWrite || J.currentWeek >= TARGET_WEEKS) {
+      finish();
+    } else {
+      showPause();
+    }
+
+    syncControls();
+  }
+
+  /* ---------- events ---------- */
+
+  runBtn.addEventListener('click', function () { runLoop(false); });
+  fastBtn.addEventListener('click', function () { runLoop(true); });
+  resumeBtn.addEventListener('click', function () { runLoop(false); });
+  resetBtn.addEventListener('click', reset);
+
+  targetEl.addEventListener('input', function () {
+    targetOut.textContent = targetEl.value;
+    if (!J) {
+      placeTarget();
+    }
+  });
+
+  [nameEl, topicEl].forEach(function (node) {
+    node.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runLoop(false);
+      }
+    });
+  });
+
+  notesBtn.addEventListener('click', function () {
+    notesOverlay.hidden = false;
+    try { notesClose.focus(); } catch (e) {}
+  });
+
+  notesClose.addEventListener('click', function () {
+    notesOverlay.hidden = true;
+    try { notesBtn.focus(); } catch (e) {}
+  });
+
+  reportClose.addEventListener('click', function () {
+    reportOverlay.hidden = true;
+    try { runBtn.focus(); } catch (e) {}
+  });
+
+  reportNew.addEventListener('click', function () {
+    reportOverlay.hidden = true;
+    reset();
+  });
+
+  [reportOverlay, notesOverlay].forEach(function (ov) {
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov) ov.hidden = true;
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!notesOverlay.hidden) notesOverlay.hidden = true;
+    if (!reportOverlay.hidden) reportOverlay.hidden = true;
+  });
+
+  /* ---------- boot ---------- */
+
+  reset();
+})();
+</script>
+</body>
+</html>
