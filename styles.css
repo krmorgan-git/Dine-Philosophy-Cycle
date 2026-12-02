@@ -199,8 +199,10 @@ button.ghost{background:transparent}
 
 .wheel{width:100%;max-width:392px;height:auto;display:block;overflow:visible}
 
-.ring{fill:none;stroke:var(--line-soft);stroke-width:1.5}
-.ring-dash{fill:none;stroke:#cccccc;stroke-width:1.5;stroke-dasharray:3 7;stroke-linecap:round}
+.wheel-card .card-head .hint{color:#000000}
+
+.ring{fill:none;stroke:#000000;stroke-width:1.5}
+.ring-dash{fill:none;stroke:#000000;stroke-width:1.5;stroke-dasharray:3 7;stroke-linecap:round}
 
 #traveler{
   opacity:0;
@@ -212,7 +214,7 @@ button.ghost{background:transparent}
 
 .node .disc{
   fill:#ffffff;
-  stroke:#d4d4d4;
+  stroke:#000000;
   stroke-width:1.5;
   transition:fill .25s, stroke .25s, filter .25s;
 }
@@ -220,7 +222,7 @@ button.ghost{background:transparent}
 .node .dir{
   font-size:9.5px;
   letter-spacing:.16em;
-  fill:var(--dim);
+  fill:#000000;
   text-anchor:middle;
   font-weight:700;
   transition:fill .25s;
@@ -229,14 +231,14 @@ button.ghost{background:transparent}
 .node .dine{
   font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
   font-size:12.5px;
-  fill:var(--muted);
+  fill:#000000;
   text-anchor:middle;
   transition:fill .25s;
 }
 
 .node .phase{
   font-size:9.5px;
-  fill:var(--dim);
+  fill:#000000;
   text-anchor:middle;
   letter-spacing:.02em;
   transition:fill .25s;
@@ -254,13 +256,13 @@ button.ghost{background:transparent}
   filter:drop-shadow(0 0 10px color-mix(in srgb, var(--c) 32%, transparent));
 }
 .node.is-active .dir{fill:var(--c)}
-.node.is-active .dine{fill:var(--text)}
-.node.is-active .phase{fill:var(--muted)}
+.node.is-active .dine{fill:#000000}
+.node.is-active .phase{fill:#000000}
 
 .caption{
   margin:0;
   font-size:12.5px;
-  color:var(--muted);
+  color:#000000;
   text-align:center;
   min-height:19px;
   display:flex;
@@ -272,7 +274,7 @@ button.ghost{background:transparent}
 .caption::before{
   content:"";
   width:7px;height:7px;border-radius:50%;
-  background:var(--dim);
+  background:#000000;
   flex:none;
   transition:background .2s;
 }
@@ -284,11 +286,11 @@ button.ghost{background:transparent}
 
 .week-now{
   font-size:12px;
-  color:var(--dim);
+  color:#000000;
   text-align:center;
   margin-top:-2px;
 }
-.week-now b{color:var(--muted);font-weight:600}
+.week-now b{color:#000000;font-weight:600}
 
 /* ---------- score ---------- */
 
