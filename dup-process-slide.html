@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUP Process · Research Focus Slide</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    padding:24px;
+    background:#ececec;
+    color:#111111;
+    font-family:"Ubuntu",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    min-height:100vh;
+  }
+  .toolbar{
+    width:min(1120px,100%);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    background:#ffffff;
+    border:1px solid #d9d9d9;
+    border-radius:10px;
+    padding:10px 14px;
+  }
+  .toolbar-note{
+    font-size:13.5px;
+    color:#4a4a4a;
+  }
+  .toolbar-note b{color:#111111}
+  .actions{display:flex;gap:8px}
+  button{
+    font:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:8px;
+    border:1px solid #d9d9d9;
+    background:#f2f2f2;
+    color:#111111;
+    cursor:pointer;
+  }
+  button:hover{background:#e6e6e6}
+  button.primary{
+    background:#0e8420;
+    border-color:#0b6b19;
+    color:#ffffff;
+  }
+  button.primary:hover{background:#0b6b19}
+  .slide-frame{
+    width:min(1120px,100%);
+    aspect-ratio:16/9;
+    background:#ffffff;
+    border:1px solid #d9d9d9;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 16px 40px -24px rgba(44,0,30,.28);
+  }
+  .slide-frame svg{
+    width:100%;
+    height:100%;
+    display:block;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-note">
+    <b>16:9 Slide Visual</b> — Download as a high-res PNG to insert directly into Google Slides.
+  </div>
+  <div class="actions">
+    <button id="dlSvg" type="button">Download SVG</button>
+    <button id="dlPng" class="primary" type="button">Download PNG (1920×1080)</button>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <svg id="slideSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+    <defs>
+      <radialGradient id="bgGlow1" cx="12%" cy="0%" r="55%">
+        <stop offset="0%" stop-color="#e95420" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#e95420" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="bgGlow2" cx="92%" cy="8%" r="50%">
+        <stop offset="0%" stop-color="#77216f" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#77216f" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+        <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#2c001e" flood-opacity="0.08"/>
+      </filter>
+    </defs>
+
+    <!-- Background -->
+    <rect width="1600" height="900" fill="#f7f7f7"/>
+    <rect width="1600" height="900" fill="url(#bgGlow1)"/>
+    <rect width="1600" height="900" fill="url(#bgGlow2)"/>
+
+    <!-- Top accent bar -->
+    <rect x="0" y="0" width="1600" height="8" fill="#e95420"/>
+
+    <!-- Header -->
+    <text x="80" y="66" font-family="Ubuntu, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#e95420">DUP PROCESS · COMPARATIVE STEM &amp; LINGUISTIC RESEARCH</text>
+    <text x="80" y="116" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#111111">Where Diné Processes May Differ from English &amp; Chinese</text>
+    <text x="80" y="150" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#4a4a4a">Basic arithmetic stays the same — our research investigates these four specific STEM situations:</text>
+
+    <!-- Card 1 (Top-Left): Object-Classified Quantities -->
+    <rect x="80" y="178" width="700" height="288" rx="18" fill="#ffffff" stroke="#d9d9d9" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="80" y="178" width="700" height="8" rx="4" fill="#e95420"/>
+    <circle cx="132" cy="232" r="24" fill="#fdece6" stroke="#e95420" stroke-width="2"/>
+    <text x="132" y="240" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="700" fill="#c74214">1</text>
+    <text x="172" y="226" font-family="Ubuntu, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="#c74214">UNIQUE TO DINÉ VERB MORPHOLOGY</text>
+    <text x="172" y="252" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#111111">Object-Classified Quantities &amp; Data</text>
+    <line x1="112" y1="276" x2="748" y2="276" stroke="#e6e6e6" stroke-width="1.5"/>
+    <text x="112" y="314" font-family="Ubuntu, system-ui, sans-serif" font-size="18.5" fill="#111111">
+      <tspan font-weight="700">Difference:</tspan> Verb stem encodes physical class (solid, flat,
+    </text>
+    <text x="112" y="340" font-family="Ubuntu, system-ui, sans-serif" font-size="18.5" fill="#4a4a4a">slender, liquid, plural) — beyond bare numbers or measure words.</text>
+    <rect x="112" y="366" width="636" height="74" rx="10" fill="#fdece6" stroke="#f3b59f" stroke-width="1.5"/>
+    <text x="132" y="396" font-family="Ubuntu, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#c74214">TEST IN STEM:</text>
+    <text x="132" y="422" font-family="Ubuntu, system-ui, sans-serif" font-size="17.5" fill="#111111">Physical modeling, CS data typing / OOP, and material systems</text>
+
+    <!-- Card 2 (Top-Right): Spatial & Directional Framing -->
+    <rect x="820" y="178" width="700" height="288" rx="18" fill="#ffffff" stroke="#d9d9d9" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="820" y="178" width="700" height="8" rx="4" fill="#0f7c8c"/>
+    <circle cx="872" cy="232" r="24" fill="#e6f4f6" stroke="#0f7c8c" stroke-width="2"/>
+    <text x="872" y="240" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="700" fill="#0f7c8c">2</text>
+    <text x="912" y="226" font-family="Ubuntu, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="#0f7c8c">CARDINAL &amp; MOTION-BASED ORIENTATION</text>
+    <text x="912" y="252" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#111111">Spatial Geometry &amp; Framing</text>
+    <line x1="852" y1="276" x2="1488" y2="276" stroke="#e6e6e6" stroke-width="1.5"/>
+    <text x="852" y="314" font-family="Ubuntu, system-ui, sans-serif" font-size="18.5" fill="#111111">
+      <tspan font-weight="700">Difference:</tspan> Anchored in absolute cardinal directions (E/S/W/N)
+    </text>
+    <text x="852" y="340" font-family="Ubuntu, system-ui, sans-serif" font-size="18.5" fill="#4a4a4a">and motion/state rather than static ego-centric (left/right) labels.</text>
+    <rect x="852" y="366" width="636" height="74" rx="10" fill="#e6f4f6" stroke="#9fd3db" stroke-width="1.5"/>
+    <text x="872" y="396" font-family="Ubuntu, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#0f7c8c">TEST IN STEM:</text>
+    <text x="872" y="422" font-family="Ubuntu, system-ui, sans-serif" font-size="17.5" fill="#111111">Coordinate geometry, vectors, and engineering / CAD layout</text>
+
+    <!-- Card 3 (Bottom-Left): Open-Ended STEM Workflows -->
+    <rect x="80" y="492" width="700" height="288" rx="18" fill="#ffffff" stroke="#d9d9d9" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="80" y="492" width="700" height="8" rx="4" fill="#77216f"/>
+    <circle cx="132" cy="546" r="24" fill="#f4eaf3" stroke="#77216f" stroke-width="2"/>
+    <text x="132" y="554" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="700" fill="#77216f">3</text>
+    <text x="172" y="540" font-family="Ubuntu, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="#77216f">S–O–V–R CYCLICAL PROCESS</text>
+    <text x="172" y="566" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#111111">Open-Ended, Multi-Step Workflows</text>
+    <line x1="112" y1="590" x2="748" y2="590" stroke="#e6e6e6" stroke-width="1.5"/>
+    <text x="112" y="628" font-family="Ubuntu, system-ui, sans-serif" font-size="18.5" fill="#111111">
+      <tspan font-weight="700">Difference:</tspan> Establish system &amp; constraints (S, O) before acting
+    </text>
+    <text x="112" y="654" font-family="Ubuntu, system-ui, sans-serif" font-size="18.5" fill="#4a4a4a">(V), then iterate via reflection (R / Siihasin) when no formula fits.</text>
+    <rect x="112" y="680" width="636" height="74" rx="10" fill="#f4eaf3" stroke="#cfa8cb" stroke-width="1.5"/>
+    <text x="132" y="710" font-family="Ubuntu, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#77216f">TEST IN STEM:</text>
+    <text x="132" y="736" font-family="Ubuntu, system-ui, sans-serif" font-size="17.5" fill="#111111">Code debugging, field research, and solar microgrid design</text>
+
+    <!-- Card 4 (Bottom-Right): Place-Value Transparency (Control) -->
+    <rect x="820" y="492" width="700" height="288" rx="18" fill="#ffffff" stroke="#d9d9d9" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="820" y="492" width="700" height="8" rx="4" fill="#0e8420"/>
+    <circle cx="872" cy="546" r="24" fill="#e7f6ea" stroke="#0e8420" stroke-width="2"/>
+    <text x="872" y="554" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="700" fill="#0e8420">4</text>
+    <text x="912" y="540" font-family="Ubuntu, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="#0e8420">CONTROL BENCHMARK · DINÉ ≈ CHINESE ≠ ENGLISH</text>
+    <text x="912" y="566" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#111111">Base-10 Place-Value Transparency</text>
+    <line x1="852" y1="590" x2="1488" y2="590" stroke="#e6e6e6" stroke-width="1.5"/>
+    <text x="852" y="628" font-family="Ubuntu, system-ui, sans-serif" font-size="18.5" fill="#111111">
+      <tspan font-weight="700">Comparison:</tspan> Both Diné (-tsʼáadah, -diin) and Mandarin use regular
+    </text>
+    <text x="852" y="654" font-family="Ubuntu, system-ui, sans-serif" font-size="18.5" fill="#4a4a4a">base-10 number construction, unlike irregular English (eleven, twelve).</text>
+    <rect x="852" y="680" width="636" height="74" rx="10" fill="#e7f6ea" stroke="#9ed4a6" stroke-width="1.5"/>
+    <text x="872" y="710" font-family="Ubuntu, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#0e8420">RESEARCH VALUE:</text>
+    <text x="872" y="736" font-family="Ubuntu, system-ui, sans-serif" font-size="17.5" fill="#111111">Separates shared base-10 clarity from uniquely Diné processes (1–3)</text>
+
+    <!-- Bottom takeaway banner -->
+    <rect x="80" y="806" width="1440" height="60" rx="12" fill="#300a24"/>
+    <text x="800" y="843" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="20" fill="#f7f7f7">
+      <tspan font-weight="700" fill="#e95420">DUP Research Goal: </tspan>
+      Identify the exact STEM situations where Diné linguistic &amp; cyclical processes apply.
+    </text>
+  </svg>
+</div>
+
+<script>
+(function () {
+  var svgEl = document.getElementById('slideSvg');
+  var dlSvg = document.getElementById('dlSvg');
+  var dlPng = document.getElementById('dlPng');
+
+  function svgString() {
+    var s = new XMLSerializer().serializeToString(svgEl);
+    if (!s.match(/^<svg[^>]+xmlns=/)) {
+      s = s.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + s;
+  }
+
+  dlSvg.addEventListener('click', function () {
+    var blob = new Blob([svgString()], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'dup-process-slide.svg';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  dlPng.addEventListener('click', function () {
+    var blob = new Blob([svgString()], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = 1920;
+      canvas.height = 1080;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 1920, 1080);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (pngBlob) {
+        var pngUrl = URL.createObjectURL(pngBlob);
+        var a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'dup-process-slide.png';
+        a.click();
+        URL.revokeObjectURL(pngUrl);
+      }, 'image/png');
+    };
+    img.src = url;
+  });
+})();
+</script>
+</body>
+</html>
