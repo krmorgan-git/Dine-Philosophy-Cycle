@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S–O–V (Application) · Slide Visual</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    padding:24px;
+    background:#ececec;
+    color:#111111;
+    font-family:"Ubuntu",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    min-height:100vh;
+  }
+  .toolbar{
+    width:min(1120px,100%);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    background:#ffffff;
+    border:1px solid #d9d9d9;
+    border-radius:10px;
+    padding:10px 14px;
+  }
+  .toolbar-note{
+    font-size:13.5px;
+    color:#4a4a4a;
+  }
+  .toolbar-note b{color:#111111}
+  .actions{display:flex;gap:8px}
+  button{
+    font:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:8px;
+    border:1px solid #d9d9d9;
+    background:#f2f2f2;
+    color:#111111;
+    cursor:pointer;
+  }
+  button:hover{background:#e6e6e6}
+  button.primary{
+    background:#0e8420;
+    border-color:#0b6b19;
+    color:#ffffff;
+  }
+  button.primary:hover{background:#0b6b19}
+  .slide-frame{
+    width:min(1120px,100%);
+    aspect-ratio:16/9;
+    background:#ffffff;
+    border:1px solid #d9d9d9;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 16px 40px -24px rgba(44,0,30,.28);
+  }
+  .slide-frame svg{
+    width:100%;
+    height:100%;
+    display:block;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-note">
+    <b>16:9 Slide Visual</b> — Download as a high-res PNG to insert directly into Google Slides.
+  </div>
+  <div class="actions">
+    <button id="dlSvg" type="button">Download SVG</button>
+    <button id="dlPng" class="primary" type="button">Download PNG (1920×1080)</button>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <svg id="slideSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+    <defs>
+      <radialGradient id="bgGlow1" cx="12%" cy="0%" r="55%">
+        <stop offset="0%" stop-color="#e95420" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#e95420" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="bgGlow2" cx="92%" cy="8%" r="50%">
+        <stop offset="0%" stop-color="#77216f" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#77216f" stop-opacity="0"/>
+      </radialGradient>
+      <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a4a4a"/>
+      </marker>
+      <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#e95420"/>
+      </marker>
+      <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+        <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#2c001e" flood-opacity="0.08"/>
+      </filter>
+    </defs>
+
+    <!-- Background -->
+    <rect width="1600" height="900" fill="#f7f7f7"/>
+    <rect width="1600" height="900" fill="url(#bgGlow1)"/>
+    <rect width="1600" height="900" fill="url(#bgGlow2)"/>
+
+    <!-- Top accent bar -->
+    <rect x="0" y="0" width="1600" height="8" fill="#e95420"/>
+
+    <!-- Header -->
+    <text x="80" y="74" font-family="Ubuntu, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#e95420">APPLICATION · WORD ORDER &amp; CYCLICAL ACTION</text>
+    <text x="80" y="128" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#111111">S–O–V Structure in the Diné Research Cycle</text>
+
+    <!-- Section 1: Word-Order Contrast Card -->
+    <rect x="80" y="166" width="1440" height="286" rx="18" fill="#ffffff" stroke="#d9d9d9" stroke-width="2" filter="url(#cardShadow)"/>
+
+    <text x="116" y="208" font-family="Ubuntu, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="#6e6e6e">1. WORD-ORDER SHIFT (VERB-FINAL)</text>
+
+    <!-- Row 1: English S-V-O -->
+    <text x="116" y="268" font-family="Ubuntu, system-ui, sans-serif" font-size="22" font-weight="700" fill="#4a4a4a">English (S–V–O)</text>
+
+    <!-- S tile -->
+    <rect x="340" y="230" width="320" height="62" rx="12" fill="#fdece6" stroke="#e95420" stroke-width="2"/>
+    <text x="364" y="255" font-family="Ubuntu, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#c74214">SUBJECT (S)</text>
+    <text x="364" y="279" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="600" fill="#111111">The Student</text>
+
+    <!-- V tile (middle) -->
+    <rect x="700" y="230" width="320" height="62" rx="12" fill="#f4eaf3" stroke="#77216f" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="724" y="255" font-family="Ubuntu, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#77216f">VERB (V)</text>
+    <text x="724" y="279" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="600" fill="#111111">investigates</text>
+
+    <!-- O tile -->
+    <rect x="1060" y="230" width="400" height="62" rx="12" fill="#e6f4f6" stroke="#0f7c8c" stroke-width="2"/>
+    <text x="1084" y="255" font-family="Ubuntu, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#0f7c8c">OBJECT (O)</text>
+    <text x="1084" y="279" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="600" fill="#111111">the research topic</text>
+
+    <!-- Shift Arrow from V (middle) to V (end) -->
+    <path d="M 860 294 C 860 332, 1295 316, 1295 346" fill="none" stroke="#e95420" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrowOrange)"/>
+    <rect x="960" y="302" width="228" height="28" rx="14" fill="#fff4ef" stroke="#f3b59f" stroke-width="1.5"/>
+    <text x="1074" y="321" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="14" font-weight="700" fill="#c74214">Verb moves to the end</text>
+
+    <!-- Row 2: Diné S-O-V -->
+    <text x="116" y="392" font-family="Ubuntu, system-ui, sans-serif" font-size="22" font-weight="700" fill="#111111">Diné (S–O–V)</text>
+
+    <!-- S tile -->
+    <rect x="340" y="354" width="320" height="66" rx="12" fill="#fdece6" stroke="#e95420" stroke-width="2"/>
+    <text x="364" y="380" font-family="Ubuntu, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#c74214">SUBJECT (S)</text>
+    <text x="364" y="405" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="600" fill="#111111">The Student</text>
+
+    <!-- O tile -->
+    <rect x="700" y="354" width="400" height="66" rx="12" fill="#e6f4f6" stroke="#0f7c8c" stroke-width="2"/>
+    <text x="724" y="380" font-family="Ubuntu, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#0f7c8c">OBJECT (O)</text>
+    <text x="724" y="405" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="600" fill="#111111">the research topic</text>
+
+    <!-- V tile (end, emphasized) -->
+    <rect x="1140" y="354" width="320" height="66" rx="12" fill="#77216f" stroke="#5e1957" stroke-width="2"/>
+    <text x="1164" y="380" font-family="Ubuntu, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#f3d9f0">VERB (V) · CULMINATION</text>
+    <text x="1164" y="405" font-family="Ubuntu, system-ui, sans-serif" font-size="21" font-weight="700" fill="#ffffff">investigates</text>
+
+    <!-- Section 2: Application to the Research Engine -->
+    <text x="80" y="498" font-family="Ubuntu, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="#6e6e6e">2. APPLICATION IN THE SIX-WEEK RESEARCH ENGINE</text>
+
+    <!-- Card S -->
+    <rect x="80" y="520" width="430" height="248" rx="18" fill="#ffffff" stroke="#d9d9d9" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="80" y="520" width="430" height="8" rx="4" fill="#e95420"/>
+    <circle cx="128" cy="574" r="24" fill="#fdece6" stroke="#e95420" stroke-width="2"/>
+    <text x="128" y="582" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="22" font-weight="700" fill="#c74214">S</text>
+    <text x="168" y="570" font-family="Ubuntu, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="#c74214">SUBJECT · AGENT</text>
+    <text x="168" y="594" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#111111">The Student</text>
+    <line x1="112" y1="622" x2="478" y2="622" stroke="#e6e6e6" stroke-width="1.5"/>
+    <text x="112" y="656" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#4a4a4a">• Initiates weekly inquiry</text>
+    <text x="112" y="690" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#4a4a4a">• Carries knowledge forward</text>
+    <text x="112" y="724" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#4a4a4a">• Example: Aria Begay</text>
+
+    <!-- Connector S -> O -->
+    <line x1="520" y1="644" x2="572" y2="644" stroke="#4a4a4a" stroke-width="3" marker-end="url(#arrowDark)"/>
+
+    <!-- Card O -->
+    <rect x="585" y="520" width="430" height="248" rx="18" fill="#ffffff" stroke="#d9d9d9" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="585" y="520" width="430" height="8" rx="4" fill="#0f7c8c"/>
+    <circle cx="633" cy="574" r="24" fill="#e6f4f6" stroke="#0f7c8c" stroke-width="2"/>
+    <text x="633" y="582" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="22" font-weight="700" fill="#0f7c8c">O</text>
+    <text x="673" y="570" font-family="Ubuntu, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="#0f7c8c">OBJECT · CONTEXT</text>
+    <text x="673" y="594" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#111111">Topic &amp; Gaps</text>
+    <line x1="617" y1="622" x2="983" y2="622" stroke="#e6e6e6" stroke-width="1.5"/>
+    <text x="617" y="656" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#4a4a4a">• Microgrid resiliency topic</text>
+    <text x="617" y="690" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#4a4a4a">• Readings &amp; evidence tasks</text>
+    <text x="617" y="724" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#4a4a4a">• Gaps identified each week</text>
+
+    <!-- Connector O -> V -->
+    <line x1="1025" y1="644" x2="1077" y2="644" stroke="#4a4a4a" stroke-width="3" marker-end="url(#arrowDark)"/>
+
+    <!-- Card V -->
+    <rect x="1090" y="520" width="430" height="248" rx="18" fill="#ffffff" stroke="#d9d9d9" stroke-width="2" filter="url(#cardShadow)"/>
+    <rect x="1090" y="520" width="430" height="8" rx="4" fill="#77216f"/>
+    <circle cx="1138" cy="574" r="24" fill="#f4eaf3" stroke="#77216f" stroke-width="2"/>
+    <text x="1138" y="582" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="22" font-weight="700" fill="#77216f">V</text>
+    <text x="1178" y="570" font-family="Ubuntu, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="#77216f">VERB · CULMINATING ACTION</text>
+    <text x="1178" y="594" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#111111">4-Direction Cycle</text>
+    <line x1="1122" y1="622" x2="1488" y2="622" stroke="#e6e6e6" stroke-width="1.5"/>
+    <text x="1122" y="656" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#111111" font-weight="600">East · Nitsáhákees (Think)</text>
+    <text x="1122" y="688" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#111111" font-weight="600">South · Nahat'á (Plan)</text>
+    <text x="1122" y="720" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#111111" font-weight="600">West · Iiná (Do)</text>
+    <text x="1122" y="752" font-family="Ubuntu, system-ui, sans-serif" font-size="19" fill="#0e8420" font-weight="700">North · Siihasin (Reflect → Hózhó)</text>
+
+    <!-- Bottom takeaway banner -->
+    <rect x="80" y="796" width="1440" height="64" rx="12" fill="#300a24"/>
+    <text x="800" y="835" text-anchor="middle" font-family="Ubuntu, system-ui, sans-serif" font-size="21" fill="#f7f7f7">
+      <tspan font-weight="700" fill="#e95420">Key Takeaway: </tspan>
+      Context (S &amp; O) is established first — meaning and transformation culminate at the Verb.
+    </text>
+  </svg>
+</div>
+
+<script>
+(function () {
+  var svgEl = document.getElementById('slideSvg');
+  var dlSvg = document.getElementById('dlSvg');
+  var dlPng = document.getElementById('dlPng');
+
+  function svgString() {
+    var s = new XMLSerializer().serializeToString(svgEl);
+    if (!s.match(/^<svg[^>]+xmlns=/)) {
+      s = s.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + s;
+  }
+
+  dlSvg.addEventListener('click', function () {
+    var blob = new Blob([svgString()], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'sov-application-slide.svg';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  dlPng.addEventListener('click', function () {
+    var blob = new Blob([svgString()], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = 1920;
+      canvas.height = 1080;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 1920, 1080);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (pngBlob) {
+        var pngUrl = URL.createObjectURL(pngBlob);
+        var a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'sov-application-slide.png';
+        a.click();
+        URL.revokeObjectURL(pngUrl);
+      }, 'image/png');
+    };
+    img.src = url;
+  });
+})();
+</script>
+</body>
+</html>
